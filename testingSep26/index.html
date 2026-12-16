@@ -6,7 +6,7 @@
   <title>DHS Fun</title>
   <meta name="description" content="Denton High's Fun Site, made by a student, for students.">
   <link rel="icon" type="image/png" href="https://sportshub2-uploads.vnn-prod.zone/files/sites/507/2017/07/17204705/6890.png">
-  <link rel="stylesheet" href="index.css?v=3">
+  <link rel="stylesheet" href="index.css?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -64,9 +64,61 @@
         <span>Chatlet</span>
         <small>Student chat</small>
       </a>
+
+      <a class="game-card" data-name="prince of persia platformer" href="https://princejs.com" target="_blank" rel="noopener"><span class="game-icon" aria-hidden="true">&#128081;</span><span>Prince of Persia</span><small>Classic platformer</small></a>
+      <a class="game-card" data-name="oregon trail wagon dysentery" href="https://js-dos.com/Oregon%20Trail/" target="_blank" rel="noopener"><span class="game-icon" aria-hidden="true">&#128002;</span><span>Oregon Trail</span><small>Do not get dysentery</small></a>
+      <a class="game-card" data-name="2048 puzzle numbers" href="https://play2048.co" target="_blank" rel="noopener"><span class="game-icon" aria-hidden="true">&#128290;</span><span>2048</span><small>Number puzzle</small></a>
+      <a class="game-card" data-name="tetris blocks puzzle" href="https://play.tetris.com" target="_blank" rel="noopener"><span class="game-icon" aria-hidden="true">&#129521;</span><span>Tetris</span><small>Block stacking</small></a>
+      <a class="game-card" data-name="wordle word puzzle daily" href="https://www.nytimes.com/games/wordle/index.html" target="_blank" rel="noopener"><span class="game-icon" aria-hidden="true">&#128221;</span><span>Wordle</span><small>Daily word game</small></a>
+      <a class="game-card" data-name="snake google arcade" href="https://www.google.com/fbx?fbx=snake_arcade" target="_blank" rel="noopener"><span class="game-icon" aria-hidden="true">&#128013;</span><span>Snake</span><small>Google arcade</small></a>
     </section>
 
     <p class="empty-state" id="emptyState" hidden>No games match that search yet. Try requesting one below.</p>
+
+
+    <section class="panel-grid" aria-label="School day tools">
+      <article class="panel">
+        <h2>&#127774; Denton Weather</h2>
+        <p class="big-readout" id="weatherReadout">Loading...</p>
+        <p id="weatherDetail">Checking Denton skies.</p>
+      </article>
+      <article class="panel">
+        <h2>&#128276; Bell Countdown</h2>
+        <p class="big-readout" id="bellReadout">--</p>
+        <p>Doors 8:20 AM, school starts 8:50 AM, out 4:10 PM.</p>
+      </article>
+      <article class="panel">
+        <h2>&#128075; Your Visits</h2>
+        <p class="big-readout" id="visitCount">1</p>
+        <p>Counted on this device only.</p>
+      </article>
+      <article class="panel">
+        <h2>&#128161; Quote of the Day</h2>
+        <p class="quote" id="dailyQuote"></p>
+      </article>
+    </section>
+
+    <section class="panel wide-panel">
+      <h2>&#127979; School Links</h2>
+      <div class="link-row">
+        <a href="https://www.dentonisd.org" target="_blank" rel="noopener">Denton ISD</a>
+        <a href="https://classroom.google.com" target="_blank" rel="noopener">Google Classroom</a>
+        <a href="https://drive.google.com" target="_blank" rel="noopener">Google Drive</a>
+        <a href="https://mail.google.com" target="_blank" rel="noopener">Gmail</a>
+        <a href="/old-homepage/">Old Homepage</a>
+        <a href="/testingSep26/">Testing Page</a>
+      </div>
+    </section>
+
+    <section class="panel wide-panel">
+      <h2>&#128226; Announcements</h2>
+      <p>Welcome to the rebuilt DHS Fun Site. Request games with the form below, and check back for new stuff.</p>
+      <div class="link-row">
+        <button type="button" id="confettiButton">&#127881; Confetti</button>
+        <button type="button" id="musicButton">&#127925; Chiptune</button>
+        <button type="button" id="themeButton">&#127912; Swap Theme</button>
+      </div>
+    </section>
 
     <a class="form-link" href="https://forms.gle/x9MGPhYMoaCD1yka6" target="_blank" rel="noopener">Request Games Form</a>
 
@@ -120,6 +172,74 @@
         card.style.transform = `translateY(-6px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
       });
       card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+
+    const visits = Number(localStorage.getItem('dhsFunVisits') || 0) + 1;
+    localStorage.setItem('dhsFunVisits', visits);
+    document.getElementById('visitCount').textContent = visits;
+
+    const quotes = [
+      'Broncos lead the way.',
+      'Small steps every day beat one giant cram session.',
+      'Be kind, everybody is fighting a boss level you cannot see.',
+      'Save your game, drink some water.',
+      'You are stronger than your hardest homework.',
+      'Make today a high score day.',
+      'Curiosity is a superpower.'
+    ];
+    const dayIndex = Math.floor(Date.now() / 86400000) % quotes.length;
+    document.getElementById('dailyQuote').textContent = quotes[dayIndex];
+
+    function bellCountdown() {
+      const now = new Date();
+      const targets = [
+        ['Doors open', 8, 20], ['School starts', 8, 50], ['School out', 16, 10]
+      ].map(([label, h, m]) => { const d = new Date(now); d.setHours(h, m, 0, 0); return [label, d]; });
+      const next = targets.find(([, d]) => d > now);
+      const el = document.getElementById('bellReadout');
+      if (!next) { el.textContent = 'Done for today'; return; }
+      const mins = Math.round((next[1] - now) / 60000);
+      el.textContent = `${next[0]} in ${Math.floor(mins / 60)}h ${mins % 60}m`;
+    }
+    bellCountdown(); setInterval(bellCountdown, 60000);
+
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=33.2148&longitude=-97.1331&current=temperature_2m,weather_code,wind_speed_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago')
+      .then(r => r.json()).then(data => {
+        const c = data.current;
+        document.getElementById('weatherReadout').textContent = `${Math.round(c.temperature_2m)}°F`;
+        document.getElementById('weatherDetail').textContent = `Wind ${Math.round(c.wind_speed_10m)} mph in Denton right now.`;
+      }).catch(() => {
+        document.getElementById('weatherReadout').textContent = 'Offline';
+        document.getElementById('weatherDetail').textContent = 'Weather could not load, probably school wifi being school wifi.';
+      });
+
+    document.getElementById('themeButton').addEventListener('click', () => document.body.classList.toggle('alt-theme'));
+
+    document.getElementById('confettiButton').addEventListener('click', () => {
+      for (let i = 0; i < 70; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'confetti-bit';
+        bit.style.left = Math.random() * 100 + 'vw';
+        bit.style.background = ['#f2a900', '#7b3fe4', '#ffffff', '#ffd35c'][i % 4];
+        bit.style.animationDelay = (Math.random() * 0.35) + 's';
+        bit.style.transform = `rotate(${Math.random() * 360}deg)`;
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 3200);
+      }
+    });
+
+    let audioCtx;
+    document.getElementById('musicButton').addEventListener('click', () => {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25, 587.33, 783.99];
+      notes.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+        osc.type = 'square'; osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.055, audioCtx.currentTime + i * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.16 + 0.15);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + i * 0.16); osc.stop(audioCtx.currentTime + i * 0.16 + 0.16);
+      });
     });
   </script>
 </body>

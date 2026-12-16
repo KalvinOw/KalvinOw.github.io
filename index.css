@@ -250,3 +250,17 @@ kbd {
   .orb, .marquee-content { animation: none; }
   .game-card, .random-button, .form-link { transition: none; }
 }
+
+.panel-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; width:100%; max-width:820px; margin-bottom:18px; }
+.panel { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:20px; backdrop-filter:blur(10px); box-shadow:0 14px 30px rgba(0,0,0,0.24); }
+.panel h2 { margin:0 0 10px; font-size:1.05rem; color:#ffe08a; }
+.panel p { color:var(--muted); margin:6px 0; }
+.big-readout { font-size:1.7rem; font-weight:800; color:white !important; line-height:1.15; }
+.quote { font-size:1.05rem; color:white !important; }
+.wide-panel { width:100%; max-width:820px; margin-bottom:18px; text-align:center; }
+.link-row { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px; }
+.link-row a, .link-row button { background:rgba(75,38,130,0.65); color:white; border:1px solid rgba(242,169,0,0.4); border-radius:999px; padding:10px 18px; text-decoration:none; font:inherit; font-weight:700; cursor:pointer; transition:transform .2s ease, background .2s ease; }
+.link-row a:hover, .link-row button:hover { transform:translateY(-2px); background:rgba(123,63,228,0.8); }
+body.alt-theme { background:radial-gradient(circle at 85% 10%, rgba(242,169,0,0.4), transparent 32rem), linear-gradient(135deg,#241300,#4b2682 60%,#17131f); }
+.confetti-bit { position:fixed; top:-14px; width:9px; height:14px; z-index:50; pointer-events:none; animation:confetti-fall 2.8s ease-in forwards; }
+@keyframes confetti-fall { to { transform:translateY(110vh) rotate(720deg); opacity:0.2; } }
