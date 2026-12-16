@@ -197,6 +197,7 @@ h1 span {
   box-shadow: 0 22px 44px rgba(0, 0, 0, 0.42), 0 0 0 4px rgba(242, 169, 0, 0.12);
   outline: none;
 }
+.game-icon { font-size: 3.6rem; line-height: 1; margin-bottom: 14px; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.45)); }
 .game-card img {
   height: 64px;
   width: 64px;
