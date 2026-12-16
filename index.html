@@ -4,85 +4,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DHS Fun</title>
-  <link rel="icon" type="image/x-icon" href="https://www.dentonisd.org/cms/lib/TX21000245/Centricity/Domain/401/DHS_Circle_2016_rgb.png">
-  <link rel="stylesheet" href="index.css">
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <meta name="description" content="Denton High's Fun Site, made by a student, for students.">
+  <link rel="icon" type="image/png" href="https://sportshub2-uploads.vnn-prod.zone/files/sites/507/2017/07/17204705/6890.png">
+  <link rel="stylesheet" href="index.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="orb orb-one" aria-hidden="true"></div>
+  <div class="orb orb-two" aria-hidden="true"></div>
+  <div class="orb orb-three" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header>
+      <p class="eyebrow">Denton High School</p>
+      <h1>Welcome to DHS <span>Fun Site</span></h1>
+      <p class="subtitle">Made by a Student, for Students</p>
+      <p class="credits">Created by Kalvin Owens</p>
+      <div class="status-row">
+        <span class="wip-badge">Work in progress</span>
+        <span class="clock" id="clock" aria-label="Current time">--:--</span>
+      </div>
+    </header>
+
+    <div class="marquee-container" aria-label="Announcement">
+      <div class="marquee-content">
+        WELCOME TO THE NEW AND IMPROVED DHS FUN SITE! REBUILT FROM THE GROUND UP! NOW WITH EXTRA SPICE! &nbsp;&bull;&nbsp;
+        WELCOME TO THE NEW AND IMPROVED DHS FUN SITE! REBUILT FROM THE GROUND UP! NOW WITH EXTRA SPICE! &nbsp;&bull;&nbsp;
+      </div>
+    </div>
+
+    <section class="toolbar" aria-label="Find a game">
+      <label class="search-box">
+        <span aria-hidden="true">&#128269;</span>
+        <input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off">
+      </label>
+      <button class="random-button" id="randomGame" type="button">Surprise me</button>
+    </section>
+
+    <section class="game-links-container" id="gameGrid" aria-label="Games and chat">
+      <a class="game-card" data-name="doom i doom 1 shooter" href="https://js-dos.com/games/doom.exe.html" target="_blank" rel="noopener">
+        <span class="game-icon" aria-hidden="true">&#128128;</span>
+        <span>Doom I</span>
+        <small>Classic shooter</small>
+      </a>
+      <a class="game-card" data-name="doom ii doom 2 shooter" href="https://js-dos.com/games/doom2.exe.html" target="_blank" rel="noopener">
+        <span class="game-icon" aria-hidden="true">&#128293;</span>
+        <span>Doom II</span>
+        <small>Hell on Earth</small>
+      </a>
+      <a class="game-card" data-name="wolfenstein 3d wolf 3d shooter" href="https://js-dos.com/games/wolf3d.exe.html" target="_blank" rel="noopener">
+        <span class="game-icon" aria-hidden="true">&#128058;</span>
+        <span>Wolf 3D</span>
+        <small>Retro FPS</small>
+      </a>
+      <a class="game-card" data-name="chatlet chat talk friends" href="https://chatlet.net/dhs" target="_blank" rel="noopener">
+        <span class="game-icon" aria-hidden="true">&#128172;</span>
+        <span>Chatlet</span>
+        <small>Student chat</small>
+      </a>
+    </section>
+
+    <p class="empty-state" id="emptyState" hidden>No games match that search yet. Try requesting one below.</p>
+
+    <a class="form-link" href="https://forms.gle/x9MGPhYMoaCD1yka6" target="_blank" rel="noopener">Request Games Form</a>
+
+    <footer>
+      <p>Tip: press <kbd>/</kbd> to search, or hit Surprise me for a random pick.</p>
+      <p class="tiny">DHS Fun Site, student made and still growing.</p>
+    </footer>
+  </main>
+
   <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(function(OneSignal) {
-      OneSignal.init({
-        appId: "0194098f-dfe5-4564-90a8-228ed381f633",
+    const clock = document.getElementById('clock');
+    const search = document.getElementById('gameSearch');
+    const cards = [...document.querySelectorAll('.game-card')];
+    const emptyState = document.getElementById('emptyState');
+
+    function tickClock() {
+      clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+    tickClock();
+    setInterval(tickClock, 30000);
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = !query || card.dataset.name.includes(query);
+        card.hidden = !match;
+        if (match) visible++;
       });
+      emptyState.hidden = visible !== 0;
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && document.activeElement !== search) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+
+    document.getElementById('randomGame').addEventListener('click', () => {
+      const visibleCards = cards.filter(card => !card.hidden);
+      const pick = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+      if (pick) window.open(pick.href, '_blank', 'noopener');
+    });
+
+    cards.forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
     });
   </script>
-  <script>
-    (function(d, s, id) {
-      if (d.getElementById(id)) {
-          if (window.__TOMORROW__) {
-              window.__TOMORROW__.renderWidget();
-          }
-          return;
-      }
-      const fjs = d.getElementsByTagName(s)[0];
-      const js = d.createElement(s);
-      js.id = id;
-      js.src = "https://www.tomorrow.io/v1/widget/sdk/sdk.bundle.min.js";
-
-      fjs.parentNode.insertBefore(js, fjs);
-    })(document, 'script', 'tomorrow-sdk');
-  </script>
-  <style>
-    .game-links-container {
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-      margin-bottom: 20px;
-    }
-    .game-link {
-      margin-left: 20px;
-    }
-    .form-link {
-      color: #FFFFFF; /* Lighter color for links */
-    }
-  </style>
-</head>
-<body style="background-color: #636363;">
-  <div class="tomorrow"
-     data-location-id="115247"
-     data-language="EN"
-     data-unit-system="IMPERIAL"
-     data-skin="dark"
-     data-widget-type="aqiPollen"
-     style="padding-bottom:22px;position:relative;"
-  >
-    <a
-      href="https://www.tomorrow.io/weather-api/"
-      rel="nofollow noopener noreferrer"
-      target="_blank"
-      style="position: absolute; bottom: 0; transform: translateX(-50%); left: 50%;"
-    >
-      <img
-        alt="Powered by the Tomorrow.io Weather API"
-        src=""
-        width="0"
-        height="0"
-      />
-    </a>
-  </div>
-  <div align="right"><a href="/404.html"></a></div>
-  <div style="color: white;"><h1><center>Welcome to Denton High's Fun Site</center></h1></div>
-  <div style="color: white;" align="center"><font size="5">Made by a Student, for Students</font></div>
-  <div style="color: white; margin-top: 20px;" align="center">Made By Kalvin Owens</div>
-<div style="color: white;"><font size="3"><marquee scrollamount="5">SOME BIG CHANGES ARE COMING SOON! A WHOLE NEW DESIGN IS IN THE WORKS! KEEP CHECKING FOR NEW UPDATES! An estimated release date is set for late September to Early October. Preview here: <a href="preview.png" target="_blank">Preview</a></marquee></font></div>
-  <div style="color: yellow; text-align: center;">This website is still a <b>work in progress.</b></div>
-  <div class="game-links-container">
-    <a class="game-link" href="https://js-dos.com/games/doom.exe.html" target="_blank"><img height="50" src="https://icons.iconarchive.com/icons/3xhumed/mega-games-pack-26/256/Doom-1-icon.png" alt="Doom I"></a>
-    <a class="game-link" href="https://js-dos.com/games/doom2.exe.html" target="_blank"><img height="50" src="https://icons.iconarchive.com/icons/3xhumed/mega-games-pack-26/256/Doom-II-2-icon.png" alt="Doom II"></a>
-    <a class="game-link" href="https://js-dos.com/games/wolf3d.exe.html" target="_blank"><img height="50" src="https://www.techspot.com/images2/downloads/topdownload/2016/12/wolfenstein_3d__1992____icon_by_blagoicons-da47090.png" alt="Wolfenstein 3D"></a>
-    <a class="game-link" href="https://chatlet.com/dhs" target="_blank"><img height="50" src="https://chatlet.com/favicon.ico" alt="Chatlet"></a>
-    </div>
-  <div style="color: white; text-align: center; margin-top: 20px;">
-    <a class="form-link" href="https://forms.gle/x9MGPhYMoaCD1yka6" target="_blank">Request Games Form</a>
-  </div>
 </body>
 </html>
