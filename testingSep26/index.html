@@ -4,52 +4,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DHS Fun</title>
+  <meta name="description" content="Denton High's Fun Site, made by a student, for students.">
   <link rel="icon" type="image/png" href="https://sportshub2-uploads.vnn-prod.zone/files/sites/507/2017/07/17204705/6890.png">
-  
   <link rel="stylesheet" href="index.css">
-  
-  <!-- Import Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div class="orb orb-one" aria-hidden="true"></div>
+  <div class="orb orb-two" aria-hidden="true"></div>
+  <div class="orb orb-three" aria-hidden="true"></div>
 
-  <header>
-    <h1>Welcome to Denton High's Fun Site</h1>
-    <p class="subtitle">Made by a Student, for Students</p>
-    <p class="credits">Created By Kalvin Owens</p>
-  </header>
+  <main class="shell">
+    <header>
+      <p class="eyebrow">Denton High School</p>
+      <h1>Welcome to DHS <span>Fun Site</span></h1>
+      <p class="subtitle">Made by a Student, for Students</p>
+      <p class="credits">Created by Kalvin Owens</p>
+      <div class="status-row">
+        <span class="wip-badge">Work in progress</span>
+        <span class="clock" id="clock" aria-label="Current time">--:--</span>
+      </div>
+    </header>
 
-  <div class="wip-badge">⚠️ This website is still a work in progress</div>
-
-  <!-- Scrolling Announcement Marquee -->
-  <div class="marquee-container">
-    <div class="marquee-content">
-      WELCOME TO THE NEW AND IMPROVED DHS FUN SITE! REBUILT FROM THE GROUND UP! NO AI USED! HUMAN MADE!
+    <div class="marquee-container" aria-label="Announcement">
+      <div class="marquee-content">
+        WELCOME TO THE NEW AND IMPROVED DHS FUN SITE! REBUILT FROM THE GROUND UP! NOW WITH EXTRA SPICE! &nbsp;&bull;&nbsp;
+        WELCOME TO THE NEW AND IMPROVED DHS FUN SITE! REBUILT FROM THE GROUND UP! NOW WITH EXTRA SPICE! &nbsp;&bull;&nbsp;
+      </div>
     </div>
-  </div>
 
-  <!-- Interactive Game Cards -->
-  <div class="game-links-container">
-    <a class="game-card" href="https://js-dos.com/games/doom.exe.html" target="_blank">
-      <img src="https://icons.iconarchive.com/icons/3xhumed/mega-games-pack-26/256/Doom-1-icon.png" alt="Doom I">
-      <span>Doom I</span>
-    </a>
-    <a class="game-card" href="https://js-dos.com/games/doom2.exe.html" target="_blank">
-      <img src="https://icons.iconarchive.com/icons/3xhumed/mega-games-pack-26/256/Doom-II-2-icon.png" alt="Doom II">
-      <span>Doom II</span>
-    </a>
-    <a class="game-card" href="https://js-dos.com/games/wolf3d.exe.html" target="_blank">
-      <img src="https://www.techspot.com/images2/downloads/topdownload/2016/12/wolfenstein_3d__1992____icon_by_blagoicons-da47090.png" alt="Wolfenstein 3D">
-      <span>Wolf 3D</span>
-    </a>
-    <a class="game-card" href="https://chatlet.net/dhs" target="_blank">
-      <img src="https://www.google.com/s2/favicons?domain=chatlet.net&sz=128" alt="Chatlet">
-      <span>Chatlet</span>
-    </a>
-  </div>
+    <section class="toolbar" aria-label="Find a game">
+      <label class="search-box">
+        <span aria-hidden="true">&#128269;</span>
+        <input id="gameSearch" type="search" placeholder="Search games..." autocomplete="off">
+      </label>
+      <button class="random-button" id="randomGame" type="button">Surprise me</button>
+    </section>
 
-  <!-- Request Button -->
-  <a class="form-link" href="https://forms.gle/x9MGPhYMoaCD1yka6" target="_blank">Request Games Form</a>
+    <section class="game-links-container" id="gameGrid" aria-label="Games and chat">
+      <a class="game-card" data-name="doom i doom 1 shooter" href="https://js-dos.com/games/doom.exe.html" target="_blank" rel="noopener">
+        <img src="https://icons.iconarchive.com/icons/3xhumed/mega-games-pack-26/256/Doom-1-icon.png" alt="Doom I">
+        <span>Doom I</span>
+        <small>Classic shooter</small>
+      </a>
+      <a class="game-card" data-name="doom ii doom 2 shooter" href="https://js-dos.com/games/doom2.exe.html" target="_blank" rel="noopener">
+        <img src="https://icons.iconarchive.com/icons/3xhumed/mega-games-pack-26/256/Doom-II-2-icon.png" alt="Doom II">
+        <span>Doom II</span>
+        <small>Hell on Earth</small>
+      </a>
+      <a class="game-card" data-name="wolfenstein 3d wolf 3d shooter" href="https://js-dos.com/games/wolf3d.exe.html" target="_blank" rel="noopener">
+        <img src="https://www.techspot.com/images2/downloads/topdownload/2016/12/wolfenstein_3d__1992____icon_by_blagoicons-da47090.png" alt="Wolfenstein 3D">
+        <span>Wolf 3D</span>
+        <small>Retro FPS</small>
+      </a>
+      <a class="game-card" data-name="chatlet chat talk friends" href="https://chatlet.net/dhs" target="_blank" rel="noopener">
+        <img src="https://www.google.com/s2/favicons?domain=chatlet.net&sz=128" alt="Chatlet">
+        <span>Chatlet</span>
+        <small>Student chat</small>
+      </a>
+    </section>
 
+    <p class="empty-state" id="emptyState" hidden>No games match that search yet. Try requesting one below.</p>
+
+    <a class="form-link" href="https://forms.gle/x9MGPhYMoaCD1yka6" target="_blank" rel="noopener">Request Games Form</a>
+
+    <footer>
+      <p>Tip: press <kbd>/</kbd> to search, or hit Surprise me for a random pick.</p>
+      <p class="tiny">DHS Fun Site, student made and still growing.</p>
+    </footer>
+  </main>
+
+  <script>
+    const clock = document.getElementById('clock');
+    const search = document.getElementById('gameSearch');
+    const cards = [...document.querySelectorAll('.game-card')];
+    const emptyState = document.getElementById('emptyState');
+
+    function tickClock() {
+      clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+    tickClock();
+    setInterval(tickClock, 30000);
+
+    search.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = !query || card.dataset.name.includes(query);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      emptyState.hidden = visible !== 0;
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === '/' && document.activeElement !== search) {
+        event.preventDefault();
+        search.focus();
+      }
+    });
+
+    document.getElementById('randomGame').addEventListener('click', () => {
+      const visibleCards = cards.filter(card => !card.hidden);
+      const pick = visibleCards[Math.floor(Math.random() * visibleCards.length)];
+      if (pick) window.open(pick.href, '_blank', 'noopener');
+    });
+
+    cards.forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg)`;
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  </script>
 </body>
 </html>
